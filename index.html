@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Zero Hour daveti</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:48px 24px;color:#f1ede4;font:17px/1.6 "Segoe UI",system-ui,sans-serif;background:radial-gradient(900px 520px at 85% 0,#2a2013,transparent 70%),#0b0f10}
+main{width:100%;max-width:620px;margin:0 auto}
+b.logo{color:#e9ae4e;letter-spacing:.02em}
+h1{font:600 clamp(34px,7vw,54px)/1.1 Bahnschrift,"Segoe UI",sans-serif;margin:26px 0 14px;overflow-wrap:anywhere}
+p{color:#c3cbc7;margin:0 0 28px}
+a.go{display:block;padding:22px;border-radius:4px;background:#e9ae4e;color:#17120a;font:600 24px Bahnschrift,"Segoe UI",sans-serif;text-align:center;text-decoration:none}
+a.go:hover{background:#f4c069}
+a.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ol{margin:30px 0 0;padding-left:24px;color:#dfe3e0}
+li{margin:9px 0}
+small{display:block;margin-top:34px;color:#98a29e;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<b class="logo">ZeroHour Link</b>
+<h1 id="t">Zero Hour daveti</h1>
+<p id="d">Bu bağlantıda davet yok. Arkadaşından gelen bağlantının tamamını aç.</p>
+<a class="go" id="go" hidden>Kabul et ve indir</a>
+<ol id="steps" hidden>
+<li>İnen dosyayı aç, izin sorusuna Evet de.</li>
+<li>Gerisini kendi yapar: gerekiyorsa ücretsiz ZeroTier'ı kurar ve ekibe bağlanır.</li>
+<li>Windows "tanınmayan uygulama" derse: program imzasız. Daveti gönderen gerçekten arkadaşınsa Ek bilgi, sonra Yine de çalıştır.</li>
+</ol>
+<small>Windows 10 ve 11 içindir. Zero Hour'un bilgisayarında kurulu olması gerekir. Hayran yapımıdır, EA ile ilgisi yoktur.</small>
+</main>
+<script>
+(function(){
+  function show(){
+    var q=new URLSearchParams(location.hash.slice(1)),k=(q.get('k')||'').toLowerCase(),ad=(q.get('ad')||'').slice(0,40),ok=/^[0-9a-f]{16}$/.test(k);
+    var go=document.getElementById('go'),t=document.getElementById('t'),d=document.getElementById('d');
+    go.hidden=document.getElementById('steps').hidden=!ok;
+    if(!ok)return;
+    t.textContent=ad?ad+' seni Zero Hour oynamaya çağırıyor':'Zero Hour oynamaya çağrıldın';
+    if(!/Windows/.test(navigator.userAgent)){go.hidden=true;d.textContent='Bu bağlantıyı oyunun kurulu olduğu Windows bilgisayarda aç.';return}
+    d.textContent='Kabul edince küçük program iner ve seni ekibe bağlar. Kod yazman gerekmez.';
+    // Kod dosya adında taşınır; # sonrası sunucuya gönderilmez.
+    go.href='ZeroHourLink.exe';go.download='ZeroHourLink davet ZH-'+k.match(/.{4}/g).join('-')+'.exe';
+    go.onclick=function(){go.textContent='İniyor, sonra dosyayı aç'};
+  }
+  addEventListener('hashchange',show);show();
+})();
+</script>
+</body>
+</html>
